@@ -17,3 +17,652 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:300;line-height:1.75;min-height:100vh;}
+
+/* ── KEY GATE OVERLAY ── */
+#key-gate{
+  display:none;position:fixed;inset:0;background:rgba(248,246,241,0.98);
+  z-index:200;flex-direction:column;align-items:center;justify-content:center;padding:2rem;
+}
+.kg-box{max-width:520px;width:100%;}
+.kg-logo{font-size:1.8rem;font-weight:600;color:var(--accent);letter-spacing:-.02em;margin-bottom:.3rem;}
+.kg-tagline{font-size:.8rem;color:var(--ink-muted);font-style:italic;margin-bottom:2rem;}
+.kg-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.6rem;display:block;}
+.provider-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem;}
+.provider-btn{
+  background:transparent;border:1px solid var(--rule-dark);padding:.55rem .8rem;
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.06em;cursor:pointer;
+  color:var(--ink-light);transition:all .15s;text-align:left;
+}
+.provider-btn:hover{border-color:var(--accent);color:var(--accent);}
+.provider-btn.active{background:var(--accent);color:var(--paper);border-color:var(--accent);}
+.provider-btn .pb-name{display:block;font-weight:500;margin-bottom:.1rem;}
+.provider-btn .pb-model{display:block;font-size:.58rem;opacity:.7;}
+.key-row{display:flex;gap:.6rem;margin-bottom:.75rem;}
+.key-input{
+  flex:1;background:transparent;border:none;border-bottom:1.5px solid var(--ink);
+  padding:.5rem 0;font-family:var(--mono);font-size:.85rem;color:var(--ink);outline:none;
+}
+.key-input::placeholder{color:var(--ink-muted);font-size:.75rem;}
+.key-input:focus{border-bottom-color:var(--accent);}
+.kg-save-btn{
+  background:var(--ink);color:var(--paper);border:none;
+  padding:.5rem 1.2rem;font-family:var(--mono);font-size:.65rem;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;
+  transition:background .15s;
+}
+.kg-save-btn:hover{background:var(--accent);}
+.kg-note{font-size:.7rem;color:var(--ink-muted);line-height:1.6;}
+.kg-note a{color:var(--accent);}
+
+/* ── HEADER ── */
+header{border-bottom:2px solid var(--ink);padding:2rem 0 1.25rem;}
+.header-inner{max-width:900px;margin:0 auto;padding:0 2.5rem;display:flex;justify-content:space-between;align-items:flex-end;}
+.masthead-title{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-muted);font-family:var(--mono);display:block;margin-bottom:.25rem;}
+.masthead-name{font-size:1.7rem;font-weight:600;letter-spacing:-.02em;color:var(--accent);display:block;line-height:1;}
+.masthead-sub{font-size:.75rem;color:var(--ink-muted);font-style:italic;display:block;margin-top:.2rem;}
+.header-right{text-align:right;}
+.provider-badge{
+  font-family:var(--mono);font-size:.6rem;color:var(--ink-muted);
+  border:1px solid var(--rule);padding:.2rem .6rem;display:inline-block;margin-bottom:.3rem;cursor:pointer;
+  transition:border-color .15s;
+}
+.provider-badge:hover{border-color:var(--accent);color:var(--accent);}
+.header-date{font-family:var(--mono);font-size:.62rem;color:var(--ink-muted);}
+
+/* ── MAIN ── */
+main{max-width:900px;margin:0 auto;padding:3rem 2.5rem 6rem;}
+.section-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--rule);}
+
+/* ── INPUT ── */
+.input-section{border-bottom:1px solid var(--rule-dark);padding-bottom:2.5rem;margin-bottom:3rem;}
+.query-input{width:100%;background:transparent;border:none;border-bottom:1.5px solid var(--ink);padding:.75rem 0;font-family:var(--serif);font-size:1.45rem;font-weight:300;font-style:italic;color:var(--ink);outline:none;transition:border-color .2s;margin-bottom:1.25rem;display:block;}
+.query-input::placeholder{color:var(--ink-muted);}
+.query-input:focus{border-bottom-color:var(--accent);}
+.input-row{display:flex;justify-content:space-between;align-items:center;}
+.input-hint{font-size:.73rem;color:var(--ink-muted);font-style:italic;}
+.run-btn{background:var(--ink);color:var(--paper);border:none;padding:.6rem 1.75rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.run-btn:hover:not(:disabled){background:var(--accent);}
+.run-btn:disabled{opacity:.45;cursor:not-allowed;}
+.error-box{background:#fff5f5;border-left:3px solid var(--accent-warm);padding:.9rem 1.2rem;font-size:.8rem;color:var(--accent-warm);display:none;margin-top:1rem;}
+
+/* ── PROGRESS ── */
+#progress-section{display:none;margin-bottom:3rem;}
+.progress-log{border-left:2px solid var(--accent);padding-left:1.25rem;}
+.progress-item{display:flex;align-items:flex-start;gap:.7rem;padding:.35rem 0;font-family:var(--mono);font-size:.68rem;color:var(--ink-muted);opacity:0;animation:fadeSlide .35s forwards;}
+.progress-item.active{color:var(--accent);}
+.progress-item.done{color:var(--verified);}
+.progress-item.fail{color:var(--accent-warm);}
+.step-dot{width:6px;height:6px;border-radius:50%;background:currentColor;margin-top:.35rem;flex-shrink:0;}
+.step-dot.pulse{animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);}}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:translateX(0);}}
+
+/* ── SOURCES ── */
+#sources-section{display:none;margin-bottom:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--rule-dark);}
+.legend{display:flex;gap:1.5rem;margin-bottom:1.25rem;font-size:.72rem;color:var(--ink-muted);}
+.legend-item{display:flex;align-items:center;gap:.4rem;}
+.badge{display:inline-block;font-family:var(--mono);font-size:.54rem;letter-spacing:.07em;padding:.1rem .38rem;border-radius:2px;vertical-align:middle;}
+.badge-v{background:#e8f5ec;color:var(--verified);border:1px solid #b8dfc4;}
+.badge-i{background:#f5ede8;color:var(--inferred);border:1px solid #dfccb8;}
+.sources-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;}
+.source-col h4{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:.75rem;}
+.source-item{margin-bottom:.65rem;font-size:.79rem;line-height:1.5;}
+.source-title{display:block;color:var(--ink);font-weight:400;}
+.source-meta{display:block;font-size:.68rem;color:var(--ink-muted);font-family:var(--mono);}
+
+/* ── REPORT ── */
+#report-section{display:none;}
+.report-part{margin-bottom:3.5rem;padding-bottom:3rem;border-bottom:1px solid var(--rule);}
+.report-part:last-child{border-bottom:none;}
+.part-header{display:flex;align-items:baseline;gap:1.25rem;margin-bottom:2rem;}
+.part-number{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;color:var(--ink-muted);flex-shrink:0;}
+.part-title{font-size:1.05rem;font-weight:600;letter-spacing:-.01em;line-height:1.4;}
+.model-list{counter-reset:model;list-style:none;}
+.model-item{counter-increment:model;display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;margin-bottom:1.75rem;padding-bottom:1.5rem;border-bottom:1px dashed var(--rule);}
+.model-item:last-child{border-bottom:none;margin-bottom:0;}
+.model-num::before{content:"0" counter(model);font-family:var(--mono);font-size:.72rem;color:var(--accent);font-weight:500;}
+.model-content h3{font-size:.93rem;font-weight:600;margin-bottom:.4rem;}
+.model-content p{font-size:.83rem;color:var(--ink-light);line-height:1.72;}
+.debate-item{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px dashed var(--rule);}
+.debate-item:last-child{border-bottom:none;}
+.debate-question{font-size:.88rem;font-weight:400;font-style:italic;margin-bottom:1.25rem;color:var(--accent);padding-left:1rem;border-left:3px solid var(--accent);line-height:1.6;}
+.debate-sides{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.debate-side{background:var(--paper-warm);padding:1rem 1.2rem;border-top:2px solid;}
+.debate-side.side-a{border-color:var(--accent);}
+.debate-side.side-b{border-color:var(--accent-warm);}
+.side-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem;font-weight:500;}
+.side-a .side-label{color:var(--accent);}
+.side-b .side-label{color:var(--accent-warm);}
+.side-content{font-size:.81rem;line-height:1.68;color:var(--ink-light);}
+.questions-list{counter-reset:question;list-style:none;}
+.question-item{counter-increment:question;display:grid;grid-template-columns:3rem 1fr;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px dashed var(--rule);}
+.question-item:last-child{border-bottom:none;}
+.q-num::before{content:"Q" counter(question,decimal-leading-zero);font-family:var(--mono);font-size:.72rem;color:var(--ink-muted);}
+.q-body h4{font-size:.87rem;font-weight:400;font-style:italic;margin-bottom:.5rem;line-height:1.65;}
+.q-insight{font-size:.77rem;color:var(--ink-muted);line-height:1.62;background:var(--paper-warm);padding:.55rem .9rem;border-left:2px solid var(--rule-dark);}
+.q-insight-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);display:block;margin-bottom:.2rem;font-weight:500;}
+
+@media(max-width:640px){
+  .sources-grid{grid-template-columns:1fr;}
+  .debate-sides{grid-template-columns:1fr;}
+  .provider-grid{grid-template-columns:1fr 1fr;}
+  main{padding:2rem 1.5rem 4rem;}
+  .header-inner{padding:0 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- KEY GATE -->
+<div id="key-gate">
+  <div class="kg-box">
+    <div class="kg-logo">Episteme</div>
+    <div class="kg-tagline">深度研究工具 · 输入你的 API Key 即可使用，Key 仅存储在本地浏览器</div>
+
+    <span class="kg-label">选择 AI 提供商</span>
+    <div class="provider-grid">
+      <button class="provider-btn active" onclick="selectProvider('deepseek')">
+        <span class="pb-name">DeepSeek</span>
+        <span class="pb-model">deepseek-chat · 最低成本</span>
+      </button>
+      <button class="provider-btn" onclick="selectProvider('openai')">
+        <span class="pb-name">OpenAI</span>
+        <span class="pb-model">gpt-4o-mini</span>
+      </button>
+      <button class="provider-btn" onclick="selectProvider('claude')">
+        <span class="pb-name">Anthropic Claude</span>
+        <span class="pb-model">claude-haiku-4-5</span>
+      </button>
+      <button class="provider-btn" onclick="selectProvider('gemini')">
+        <span class="pb-name">Google Gemini</span>
+        <span class="pb-model">gemini-2.0-flash</span>
+      </button>
+    </div>
+
+    <span class="kg-label">API Key</span>
+    <div class="key-row">
+      <input type="password" id="key-input" class="key-input" placeholder="粘贴你的 API Key…" />
+      <button class="kg-save-btn" onclick="saveKey()">保存并开始 →</button>
+    </div>
+    <div class="kg-note">
+      🔒 Key 仅保存在你的浏览器本地（localStorage），不会上传到任何服务器。<br>
+      获取 Key：
+      <a href="https://platform.deepseek.com/api_keys" target="_blank">DeepSeek</a> ·
+      <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI</a> ·
+      <a href="https://console.anthropic.com/" target="_blank">Claude</a> ·
+      <a href="https://aistudio.google.com/apikey" target="_blank">Gemini</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div>
+      <span class="masthead-title">Research Intelligence · 深度研究工具</span>
+      <span class="masthead-name">Episteme</span>
+      <span class="masthead-sub">从文献到心智模型的知识蒸馏引擎</span>
+    </div>
+    <div class="header-right">
+      <div class="provider-badge" onclick="showKeyGate()" title="点击切换 / Click to switch">
+        <span id="provider-badge-text">DeepSeek · deepseek-chat</span> ✦
+      </div>
+      <div class="header-date" id="current-date"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="input-section">
+    <div class="section-label">研究主题 / Research Topic</div>
+    <input type="text" id="query-input" class="query-input"
+      placeholder="输入一个领域或问题，例如：行为经济学、量子纠缠、演化心理学…" maxlength="200"/>
+    <div class="input-row">
+      <span class="input-hint">AI 将分阶段检索文献并深度分析，全程标注来源类型</span>
+      <button class="run-btn" id="run-btn" onclick="startResearch()">开始研究 →</button>
+    </div>
+    <div class="error-box" id="error-box"></div>
+  </section>
+
+  <section id="progress-section">
+    <div class="section-label">分析进度</div>
+    <div class="progress-log" id="progress-log"></div>
+  </section>
+
+  <section id="sources-section">
+    <div class="section-label">资料基础</div>
+    <div class="legend">
+      <div class="legend-item"><span class="badge badge-v">已知权威</span>确认存在的资料</div>
+      <div class="legend-item"><span class="badge badge-i">AI推断</span>基于训练知识，未实时核验</div>
+    </div>
+    <div class="sources-grid" id="sources-grid"></div>
+  </section>
+
+  <section id="report-section">
+    <div class="section-label">研究报告</div>
+    <div class="report-part">
+      <div class="part-header">
+        <span class="part-number">PART · I</span>
+        <span class="part-title">五个核心心智模型 — 专家共识的认知基础</span>
+      </div>
+      <ol class="model-list" id="models-list"></ol>
+    </div>
+    <div class="report-part">
+      <div class="part-header">
+        <span class="part-number">PART · II</span>
+        <span class="part-title">三大根本性分歧 — 专家之间的真实争论</span>
+      </div>
+      <div id="debates-list"></div>
+    </div>
+    <div class="report-part">
+      <div class="part-header">
+        <span class="part-number">PART · III</span>
+        <span class="part-title">十个鉴别性问题 — 区分深度理解与死记硬背</span>
+      </div>
+      <ol class="questions-list" id="questions-list"></ol>
+    </div>
+  </section>
+</main>
+
+<script>
+// ── Provider config ──
+const PROVIDERS = {
+  deepseek: {
+    name: 'DeepSeek',
+    model: 'deepseek-chat',
+    badge: 'DeepSeek · deepseek-chat',
+    call: async (sys, user, key) => {
+      const r = await fetch('https://api.deepseek.com/chat/completions', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+        body: JSON.stringify({model:'deepseek-chat',max_tokens:2048,
+          messages:[{role:'system',content:sys},{role:'user',content:user}]})
+      });
+      const d = await r.json();
+      if(d.error) throw new Error(d.error.message);
+      return d.choices?.[0]?.message?.content || '';
+    }
+  },
+  openai: {
+    name: 'OpenAI',
+    model: 'gpt-4o-mini',
+    badge: 'OpenAI · gpt-4o-mini',
+    call: async (sys, user, key) => {
+      const r = await fetch('https://api.openai.com/v1/chat/completions', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+        body: JSON.stringify({model:'gpt-4o-mini',max_tokens:2048,
+          messages:[{role:'system',content:sys},{role:'user',content:user}]})
+      });
+      const d = await r.json();
+      if(d.error) throw new Error(d.error.message);
+      return d.choices?.[0]?.message?.content || '';
+    }
+  },
+  claude: {
+    name: 'Claude',
+    model: 'claude-haiku-4-5-20251001',
+    badge: 'Claude · haiku-4-5',
+    call: async (sys, user, key) => {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'x-api-key': key,
+          'anthropic-version':'2023-06-01',
+          'anthropic-dangerous-direct-browser-access':'true'
+        },
+        body: JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:2048,
+          system:sys,messages:[{role:'user',content:user}]})
+      });
+      const d = await r.json();
+      if(d.error) throw new Error(d.error.message);
+      return d.content?.[0]?.text || '';
+    }
+  },
+  gemini: {
+    name: 'Gemini',
+    model: 'gemini-2.0-flash',
+    badge: 'Gemini · 2.0-flash',
+    call: async (sys, user, key) => {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`,
+        {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({
+            system_instruction:{parts:[{text:sys}]},
+            contents:[{parts:[{text:user}]}]
+          })
+        }
+      );
+      const d = await r.json();
+      if(d.error) throw new Error(d.error.message);
+      return d.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+  }
+};
+
+// ── State ──
+let currentProvider = localStorage.getItem('ep_provider') || 'deepseek';
+let apiKey = localStorage.getItem('ep_key_' + currentProvider) || '';
+
+// ── Init ──
+document.getElementById('current-date').textContent =
+  new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
+
+function init() {
+  updateBadge();
+  if (!apiKey) showKeyGate();
+}
+
+function showKeyGate() {
+  selectProvider(currentProvider, false);
+  document.getElementById('key-input').value = '';
+  document.getElementById('key-gate').style.display = 'flex';
+}
+
+function selectProvider(id, focus=true) {
+  currentProvider = id;
+  document.querySelectorAll('.provider-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[onclick="selectProvider('${id}')"]`).classList.add('active');
+  if(focus) document.getElementById('key-input').focus();
+}
+
+function saveKey() {
+  const k = document.getElementById('key-input').value.trim();
+  if (!k) { document.getElementById('key-input').focus(); return; }
+  apiKey = k;
+  localStorage.setItem('ep_provider', currentProvider);
+  localStorage.setItem('ep_key_' + currentProvider, k);
+  document.getElementById('key-gate').style.display = 'none';
+  updateBadge();
+}
+
+function updateBadge() {
+  const p = PROVIDERS[currentProvider];
+  document.getElementById('provider-badge-text').textContent = p.badge;
+}
+
+document.getElementById('key-input').addEventListener('keydown', e => {
+  if(e.key==='Enter') saveKey();
+});
+
+// ── API call ──
+async function callSection(sys, user) {
+  const p = PROVIDERS[currentProvider];
+  if (!apiKey) { showKeyGate(); throw new Error('请先设置 API Key'); }
+  return await p.call(sys, user, apiKey);
+}
+
+// ── Parser (delimiter-based, no JSON) ──
+function parseBlocks(text) {
+  const blocks = [];
+  const regex = /ITEM\n([\s\S]*?)\nEND/g;
+  let m;
+  while ((m = regex.exec(text)) !== null) blocks.push(m[1].trim());
+  return blocks;
+}
+
+function parseFields(block) {
+  const fields = {};
+  const lines = block.split('\n');
+  let key = null, val = [];
+  for (const line of lines) {
+    const kv = line.match(/^([A-Z_]+):\s*(.*)/);
+    if (kv) {
+      if (key) fields[key] = val.join('\n').trim();
+      key = kv[1]; val = [kv[2]];
+    } else if (key) val.push(line);
+  }
+  if (key) fields[key] = val.join('\n').trim();
+  return fields;
+}
+
+// ── Fetchers ──
+async function fetchSources(query) {
+  const sys = `你是学术研究助手。严格按照格式输出，不要任何多余内容。`;
+  const prompt = `研究主题："${query}"
+
+列出该领域权威资料，严格按格式，每条用ITEM开头END结尾：
+
+ITEM
+TYPE: book
+TITLE: 书名（作者，年份）
+META: 出版社或简述
+VERIFIED: yes
+END
+
+ITEM
+TYPE: article
+TITLE: 文章标题（作者，年份）
+META: 期刊名称
+VERIFIED: yes
+END
+
+ITEM
+TYPE: discussion
+TITLE: 平台名称·主题描述
+META: 简短说明
+VERIFIED: no
+END
+
+book类型5条，article类型8条，discussion类型3条。VERIFIED填yes表示确认真实存在，no表示推断。只输出ITEM块。`;
+
+  const text = await callSection(sys, prompt);
+  const sources = {books:[], articles:[], discussions:[]};
+  for (const block of parseBlocks(text)) {
+    const f = parseFields(block);
+    const item = {title:f.TITLE||'', meta:f.META||'', verified:f.VERIFIED==='yes'};
+    if (f.TYPE==='book') sources.books.push(item);
+    else if (f.TYPE==='article') sources.articles.push(item);
+    else if (f.TYPE==='discussion') sources.discussions.push(item);
+  }
+  return sources;
+}
+
+async function fetchModels(query) {
+  const sys = `你是知识综合专家。严格按照格式输出，不要任何多余内容。`;
+  const prompt = `研究主题："${query}"
+
+列出该领域专家普遍共识的5个核心心智模型，严格按格式：
+
+ITEM
+NAME: 心智模型名称
+DESC: 详细解释（150字以内，单段）
+END
+
+输出5个ITEM块，不要其他内容。`;
+
+  const text = await callSection(sys, prompt);
+  return parseBlocks(text).map(b => {
+    const f = parseFields(b);
+    return {name:f.NAME||'', description:f.DESC||''};
+  }).filter(m => m.name);
+}
+
+async function fetchDebates(query) {
+  const sys = `你是知识综合专家。严格按照格式输出，不要任何多余内容。`;
+  const prompt = `研究主题："${query}"
+
+列出该领域专家之间3个根本性分歧，严格按格式：
+
+ITEM
+QUESTION: 核心争议（尖锐问句）
+LABEL_A: 阵营A名称
+ARG_A: 阵营A论据（100字以内）
+LABEL_B: 阵营B名称
+ARG_B: 阵营B论据（100字以内）
+END
+
+输出3个ITEM块，不要其他内容。`;
+
+  const text = await callSection(sys, prompt);
+  return parseBlocks(text).map(b => {
+    const f = parseFields(b);
+    return {
+      question:f.QUESTION||'',
+      sideA:{label:f.LABEL_A||'', argument:f.ARG_A||''},
+      sideB:{label:f.LABEL_B||'', argument:f.ARG_B||''}
+    };
+  }).filter(d => d.question);
+}
+
+async function fetchQuestions(query) {
+  const sys = `你是知识综合专家。严格按照格式输出，不要任何多余内容。`;
+  const prompt = `研究主题："${query}"
+
+生成10个能区分深度理解与死记硬背的鉴别性问题，严格按格式：
+
+ITEM
+Q: 问题（反直觉，暴露思维深度）
+INSIGHT: 考察点说明（80字以内，说明死记硬背者vs深度理解者的差异）
+END
+
+输出10个ITEM块，不要其他内容。`;
+
+  const text = await callSection(sys, prompt);
+  return parseBlocks(text).map(b => {
+    const f = parseFields(b);
+    return {question:f.Q||'', insight:f.INSIGHT||''};
+  }).filter(q => q.question);
+}
+
+// ── Renderers ──
+const progressLog = document.getElementById('progress-log');
+let stepCount = 0;
+
+function addStep(text, state='active') {
+  const item = document.createElement('div');
+  item.className = `progress-item ${state}`;
+  item.style.animationDelay = `${stepCount*0.07}s`;
+  const dot = document.createElement('div');
+  dot.className = `step-dot${state==='active'?' pulse':''}`;
+  item.appendChild(dot);
+  const span = document.createElement('span'); span.textContent = text;
+  item.appendChild(span);
+  progressLog.appendChild(item);
+  stepCount++;
+  return item;
+}
+function doneStep(item, text, fail=false) {
+  item.className = `progress-item ${fail?'fail':'done'}`;
+  item.querySelector('.step-dot').className = 'step-dot';
+  if(text) item.querySelector('span').textContent = text;
+}
+function showSection(id){ document.getElementById(id).style.display='block'; }
+
+function renderSources(data) {
+  const grid = document.getElementById('sources-grid');
+  grid.innerHTML = '';
+  [{label:'权威书籍',key:'books'},{label:'研究文章',key:'articles'},{label:'社区讨论',key:'discussions'}]
+  .forEach(col => {
+    const div = document.createElement('div');
+    div.className = 'source-col';
+    div.innerHTML = `<h4>${col.label}</h4>`;
+    (data[col.key]||[]).forEach(s => {
+      const el = document.createElement('div'); el.className = 'source-item';
+      const badge = s.verified
+        ? '<span class="badge badge-v">已知权威</span>'
+        : '<span class="badge badge-i">AI推断</span>';
+      el.innerHTML = `<span class="source-title">${badge} ${s.title}</span><span class="source-meta">${s.meta}</span>`;
+      div.appendChild(el);
+    });
+    grid.appendChild(div);
+  });
+}
+
+function renderModels(models) {
+  const list = document.getElementById('models-list'); list.innerHTML = '';
+  models.forEach(m => {
+    const li = document.createElement('li'); li.className = 'model-item';
+    li.innerHTML = `<div class="model-num"></div><div class="model-content"><h3>${m.name}</h3><p>${m.description}</p></div>`;
+    list.appendChild(li);
+  });
+}
+
+function renderDebates(debates) {
+  const c = document.getElementById('debates-list'); c.innerHTML = '';
+  debates.forEach(d => {
+    const div = document.createElement('div'); div.className = 'debate-item';
+    div.innerHTML = `
+      <div class="debate-question">${d.question}</div>
+      <div class="debate-sides">
+        <div class="debate-side side-a"><div class="side-label">观点 A · ${d.sideA.label}</div><div class="side-content">${d.sideA.argument}</div></div>
+        <div class="debate-side side-b"><div class="side-label">观点 B · ${d.sideB.label}</div><div class="side-content">${d.sideB.argument}</div></div>
+      </div>`;
+    c.appendChild(div);
+  });
+}
+
+function renderQuestions(questions) {
+  const list = document.getElementById('questions-list'); list.innerHTML = '';
+  questions.forEach(q => {
+    const li = document.createElement('li'); li.className = 'question-item';
+    li.innerHTML = `
+      <div class="q-num"></div>
+      <div class="q-body">
+        <h4>${q.question}</h4>
+        <div class="q-insight"><span class="q-insight-label">考察点</span>${q.insight}</div>
+      </div>`;
+    list.appendChild(li);
+  });
+}
+
+// ── Main ──
+async function startResearch() {
+  const query = document.getElementById('query-input').value.trim();
+  if (!query) { document.getElementById('query-input').focus(); return; }
+  if (!apiKey) { showKeyGate(); return; }
+
+  const btn = document.getElementById('run-btn');
+  document.getElementById('error-box').style.display = 'none';
+  btn.disabled = true; btn.textContent = '分析中…';
+  progressLog.innerHTML = ''; stepCount = 0;
+  ['sources-section','report-section'].forEach(id => document.getElementById(id).style.display='none');
+  ['models-list','debates-list','questions-list'].forEach(id => document.getElementById(id).innerHTML='');
+  showSection('progress-section');
+
+  const s1 = addStep('检索领域权威资料…');
+  try {
+    const sources = await fetchSources(query);
+    doneStep(s1, `资料检索完成 ✓（书籍 ${sources.books.length} · 文章 ${sources.articles.length} · 讨论 ${sources.discussions.length}）`);
+    showSection('sources-section'); renderSources(sources);
+  } catch(e) { doneStep(s1, '资料检索跳过：'+e.message, true); }
+
+  showSection('report-section');
+
+  const s2 = addStep('提炼核心心智模型…');
+  try {
+    const models = await fetchModels(query);
+    renderModels(models);
+    doneStep(s2, `心智模型提炼完成 ✓（${models.length} 个）`);
+  } catch(e) { doneStep(s2, '心智模型失败：'+e.message, true); }
+
+  const s3 = addStep('识别专家根本性分歧…');
+  try {
+    const debates = await fetchDebates(query);
+    renderDebates(debates);
+    doneStep(s3, `分歧识别完成 ✓（${debates.length} 个）`);
+  } catch(e) { doneStep(s3, '分歧识别失败：'+e.message, true); }
+
+  const s4 = addStep('生成鉴别性问题…');
+  try {
+    const questions = await fetchQuestions(query);
+    renderQuestions(questions);
+    doneStep(s4, `问题生成完成 ✓（${questions.length} 个）`);
+  } catch(e) { doneStep(s4, '问题生成失败：'+e.message, true); }
+
+  addStep('研究完成 ✓', 'done');
+  btn.disabled = false; btn.textContent = '重新研究 →';
+}
+
+document.getElementById('query-input').addEventListener('keydown', e => {
+  if(e.key==='Enter') startResearch();
+});
+
+init();
+</script>
+</body>
+</html>
